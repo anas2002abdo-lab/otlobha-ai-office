@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>اطلبها | مكتب فريق AI</title>
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مكتب اطلبها" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>اطلبها</h1>
+      <p>مكتب فريق AI — كل اللي محتاجه.. في طلب واحد</p>
+    </div>
+    <button id="pauseBtn" class="ghost" type="button">إيقاف الحركة</button>
+  </header>
+
+  <main class="layout">
+    <section class="office-card" aria-label="المكتب">
+      <div id="office" class="office">
+        <div class="zone zone-ops"><span>العمليات</span></div>
+        <div class="zone zone-support"><span>خدمة العملاء</span></div>
+        <div class="zone zone-marketing"><span>التسويق</span></div>
+        <div class="zone zone-captains"><span>الكباتن</span></div>
+        <div class="zone zone-money"><span>الحسابات</span></div>
+        <div class="zone zone-partners"><span>الشراكات</span></div>
+        <div class="room room-meeting"><span>غرفة الاجتماعات</span><i class="table"></i></div>
+        <div class="room room-reception"><span>الاستقبال</span><i class="desk-wide"></i></div>
+        <div class="room room-break"><span>الاستراحة</span><i class="sofa"></i></div>
+        <div id="people"></div>
+      </div>
+      <p class="hint">دوس على أي موظف عشان تعرف هو بيعمل إيه دلوقتي.</p>
+    </section>
+
+    <aside class="panel">
+      <section class="box">
+        <h2>عايز الفريق يعمل إيه؟</h2>
+        <label class="sr" for="taskText">اكتب المهمة</label>
+        <textarea id="taskText" rows="3" placeholder="مثال: اكتب رسالة اعتذار لعميل اتأخر طلبه"></textarea>
+        <button id="sendTask" class="primary" type="button">ابعت المهمة</button>
+        <p id="assignMsg" class="msg" role="status"></p>
+      </section>
+
+      <section class="box">
+        <h2>الفريق</h2>
+        <div id="team" class="team"></div>
+      </section>
+
+      <section class="box">
+        <h2>المهام</h2>
+        <div id="tasks" class="tasks"></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="personDialog">
+    <button id="closeDialog" class="ghost close" type="button">إغلاق</button>
+    <h2 id="dialogName"></h2>
+    <p id="dialogRole"></p>
+    <p id="dialogStatus" class="msg"></p>
+    <button id="dialogTask" class="primary" type="button">سلّمه مهمة</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
