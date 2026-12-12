@@ -50,3 +50,4 @@ input[type=text],select{width:100%;padding:10px;border:1px solid #e5e7eb;border-
 .row input{width:auto;min-width:0}
 .row button{flex:0 0 auto}
 .chip{display:inline-flex;align-items:center;gap:6px;color:#111}
+.row .primary{width:auto;padding:12px 22px}
