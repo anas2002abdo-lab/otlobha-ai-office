@@ -200,7 +200,7 @@ function replyFor(person, text) {
     lastReply[person.id] = r;
     return r;
   };
-  if (/عامل اي|ازيك|اخبارك|عاملين اي/.test(t)) return pick([
+  if (/عامل اي|اي عامل|ازيك|اخبارك|عاملين اي/.test(t)) return pick([
     `تمام الحمد لله يا أنس، أنا ${person.name} و${person.status}. أخبارك انت إيه؟`,
     `كويس ومبسوط، الشغل ماشي. تحب أقولك آخر تحديث في ${person.role}؟`,
     `زي الفل، قاعد على مكتبي و${person.status}. أقدر أساعدك في إيه؟`,
