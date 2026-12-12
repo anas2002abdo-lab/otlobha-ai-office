@@ -191,12 +191,33 @@ const replies = {
   mona: ["تمام، هراجع الحسابات وأجهز لك تقرير بسيط وواضح.", "حاضر، هتابع الفلوس الداخلة والخارجة وأبلغك بأي فرق.", "تمام، التسويات جاهزة للمراجعة، ومفيش صرف من غير موافقتك."],
   omar: ["تمام يا أنس، هتابع المحلات والشركاء وأفتح كلام مع محلات جديدة.", "حاضر، هراجع حالة المحلات المفتوحة والمقفولة.", "تمام، أي اتفاق جديد هرجعه لك تعتمده الأول."],
 };
+const lastReply = {};
 function replyFor(person, text) {
+  const t = text.replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+  const pick = (arr) => {
+    let r = arr[Math.floor(Math.random() * arr.length)];
+    if (arr.length > 1 && r === lastReply[person.id]) r = arr[(arr.indexOf(r) + 1) % arr.length];
+    lastReply[person.id] = r;
+    return r;
+  };
+  if (/عامل اي|ازيك|اخبارك|عاملين اي/.test(t)) return pick([
+    `تمام الحمد لله يا أنس، أنا ${person.name} و${person.status}. أخبارك انت إيه؟`,
+    `كويس ومبسوط، الشغل ماشي. تحب أقولك آخر تحديث في ${person.role}؟`,
+    `زي الفل، قاعد على مكتبي و${person.status}. أقدر أساعدك في إيه؟`,
+  ]);
+  if (/^(سلام|اهلا|هلا|صباح|مساء|يا \S+)$/.test(t.trim())) return pick([
+    `أهلًا يا أنس، أنا ${person.name} (${person.role}). كلمني في أي حاجة تخص شغلي.`,
+    `يا هلا يا أنس، موجود وجاهز. تحب نبدأ بإيه؟`,
+  ]);
+  if (/شكرا|تسلم|برافو|كويس|عاش/.test(t)) return pick(["العفو يا أنس، ده شغلي. أي حاجة تانية؟", "تسلم يا أنس، كلامك بيشجعني. نكمل في إيه؟"]);
+  if (/عرض|كوبون|خصم/.test(t)) return "العروض والكوبونات بأمرك انت بس يا أنس، أجهز لك اقتراح وانت تقرر.";
+  if (/تقرير|النهارده|ارقام|اخبار الشغل|حصل اي/.test(t)) return `أنا لسة مش مربوط بالمنصة من صفحة الويب دي، فمش هخترع أرقام. الأرقام الحقيقية عند جمعة هنا في المحادثة، أو من تطبيق الموبايل بعد الربط من تبويب «المنصة».`;
+  if (t.trim().length < 4) return pick([
+    `معاك يا أنس، قصدك إيه بالظبط؟ أقدر أساعدك في ${person.role}، قولي طلبك.`,
+    `سامعك، كمل كلامك وأنا معاك خطوة بخطوة.`,
+  ]);
   const list = replies[person.id] || replies.gomaa;
-  if (/شكرا|تسلم|تمام|كويس|برافو/.test(text)) return "العفو يا أنس، ده شغلي. أي حاجة تانية؟";
-  if (/ازيك|عامل ايه|اخبارك/.test(text)) return `تمام الحمد لله يا أنس، أنا ${person.name} (${person.role}) و${person.status}. أقدر أساعدك في إيه؟`;
-  if (/عرض|كوبون|خصم/.test(text)) return "العروض والكوبونات بأمرك انت بس يا أنس، أجهز لك اقتراح وانت تقرر.";
-  return list[Math.floor(Math.random() * list.length)];
+  return pick(list);
 }
 const chatWho = document.querySelector("#chatWho");
 const chatLog = document.querySelector("#chatLog");

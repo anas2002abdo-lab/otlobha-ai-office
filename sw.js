@@ -1,4 +1,4 @@
-const CACHE = "otlobha-ai-office-v2";
+const CACHE = "otlobha-ai-office-v3";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

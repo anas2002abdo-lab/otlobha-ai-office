@@ -46,3 +46,7 @@ dialog{border:0;border-radius:22px;padding:24px;width:min(92vw,420px);box-shadow
 input[type=text],select{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;margin:6px 0}
 .meetwho{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:6px 10px;font-size:14px}
+
+.row input{width:auto;min-width:0}
+.row button{flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:6px;color:#111}
