@@ -7,28 +7,10 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.8fr);gap:18px;padding:18px clamp(12px,3vw,32px);align-items:start}
 .office-card,.box{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 35px rgba(180,35,24,.08)}
 .office-card{padding:14px}.hint{color:var(--muted);text-align:center;margin:12px 0 2px}
-.office{position:relative;height:min(72vh,720px);min-height:520px;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#f7e3bd,#eec27f 55%,#dfa94f);border:8px solid #fff3d6;box-shadow:inset 0 0 0 2px rgba(146,64,14,.15)}
-.office:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 72px,rgba(146,64,14,.12) 72px 74px),repeating-linear-gradient(0deg,transparent 0 72px,rgba(146,64,14,.08) 72px 74px)}
-.zone,.room{position:absolute;border:2px solid rgba(255,255,255,.75);border-radius:16px;padding:8px;color:#7a2e0e;font-weight:800;font-size:14px}
-.zone span,.room span{background:rgba(255,255,255,.82);padding:3px 8px;border-radius:999px}
-.zone-ops{right:3%;top:4%;width:28%;height:27%;background:rgba(217,45,32,.16)}
-.zone-support{right:34%;top:4%;width:28%;height:27%;background:rgba(253,176,34,.22)}
-.zone-marketing{right:65%;top:4%;width:28%;height:27%;background:rgba(18,183,106,.15)}
-.zone-captains{right:3%;top:35%;width:28%;height:27%;background:rgba(46,144,250,.15)}
-.zone-money{right:34%;top:35%;width:28%;height:27%;background:rgba(127,86,217,.15)}
-.zone-partners{right:65%;top:35%;width:28%;height:27%;background:rgba(238,70,188,.13)}
-.room-meeting{right:3%;bottom:4%;width:42%;height:24%;background:rgba(255,255,255,.35)}
-.room-reception{right:48%;bottom:4%;width:28%;height:24%;background:rgba(180,35,24,.12)}
-.room-break{right:79%;bottom:4%;width:18%;height:24%;background:rgba(18,183,106,.14)}
-.table,.desk-wide,.sofa{display:block;margin:28px auto 0;background:#8b5a2b;border-radius:12px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
-.table{width:72%;height:42px}.desk-wide{width:76%;height:34px;background:#fff}.sofa{width:72%;height:38px;background:#12b76a}
-.person{position:absolute;width:74px;margin:-38px -37px 0 0;text-align:center;transition:left 2.8s ease-in-out,top 2.8s ease-in-out;z-index:3;background:none;padding:0;color:var(--ink)}
-.avatar{width:46px;height:46px;margin:auto;border-radius:50% 50% 46% 46%;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:900;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.2);animation:bob 1.1s ease-in-out infinite alternate}
-.body{width:38px;height:30px;margin:-4px auto 0;border-radius:16px 16px 8px 8px;background:var(--yellow);border:2px solid #fff}
-.name{display:inline-block;margin-top:3px;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 8px;font-size:13px;font-weight:800}
-.bubble{position:absolute;bottom:92px;right:50%;transform:translateX(50%);width:max-content;max-width:150px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 8px;font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.12)}
-.walking .avatar{animation:bob .28s ease-in-out infinite alternate}.paused .avatar{animation-play-state:paused}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+/* مشهد المكتب الأيزومتريك ثلاثي الأبعاد */
+.office{position:relative;height:min(72vh,700px);min-height:520px;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#fff3d6,#f7dfae);border:8px solid #fff3d6;box-shadow:inset 0 0 0 2px rgba(146,64,14,.15)}
+.office canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+.office canvas:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
 .panel{display:grid;gap:18px}.box{padding:18px}.box h2{margin:0 0 14px}
 textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:13px;font:inherit;resize:vertical;margin-bottom:12px}textarea:focus{outline:3px solid rgba(253,176,34,.45);border-color:var(--yellow)}
 .msg{color:var(--red);font-weight:700;min-height:24px}.team{display:grid;gap:9px}
@@ -37,8 +19,8 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:13px
 .tasks{display:grid;gap:10px}.empty{color:var(--muted)}.task{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fffaf0}
 .task b{display:block;margin-bottom:5px}.task p{margin:5px 0;color:var(--muted)}.task .row{display:flex;gap:8px;margin-top:10px}.task .row button{flex:1;padding:9px}
 dialog{border:0;border-radius:22px;padding:24px;width:min(92vw,420px);box-shadow:0 24px 70px rgba(0,0,0,.25)}dialog::backdrop{background:rgba(29,41,57,.45)}.close{float:left}.sr{position:absolute;left:-9999px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.office{height:62vh;min-height:500px}.topbar{align-items:flex-start}.zone,.room{font-size:12px;padding:5px}.person{width:62px;margin-right:-31px}.bubble{display:none}}
-@media(prefers-reduced-motion:reduce){.person{transition:none}.avatar{animation:none}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.office{height:min(124vw,600px);min-height:450px}.topbar{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .chatlog{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0}
 .msgline{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:8px 10px;font-size:14px}
 .msgline.mine{background:#fee2e2;border-color:#fecaca}

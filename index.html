@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="https://raw.githubusercontent.com/anas2002abdo-lab/-Anas-Eladl/main/public/assets/aistudio/Picsart_25-11-19_14-05-26-471_82d5a262.jpg" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/anas2002abdo-lab/-Anas-Eladl/main/public/assets/aistudio/Picsart_25-11-19_14-05-26-471_82d5a262.jpg" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -25,18 +25,10 @@
   <main class="layout">
     <section class="office-card" aria-label="المكتب">
       <div id="office" class="office">
-        <div class="zone zone-ops"><span>العمليات</span></div>
-        <div class="zone zone-support"><span>خدمة العملاء</span></div>
-        <div class="zone zone-marketing"><span>التسويق</span></div>
-        <div class="zone zone-captains"><span>الكباتن</span></div>
-        <div class="zone zone-money"><span>الحسابات</span></div>
-        <div class="zone zone-partners"><span>الشراكات</span></div>
-        <div class="room room-meeting"><span>غرفة الاجتماعات</span><i class="table"></i></div>
-        <div class="room room-reception"><span>الاستقبال</span><i class="desk-wide"></i></div>
-        <div class="room room-break"><span>الاستراحة</span><i class="sofa"></i></div>
-        <div id="people"></div>
+        <canvas id="officeCanvas" tabindex="0" role="application"
+          aria-label="مكتب ثلاثي الأبعاد من أعلى: ستة موظفين يتحركون بين العمليات وخدمة العملاء والتسويق والكباتن والحسابات والشراكات وغرفة الاجتماعات والاستقبال والاستراحة. استخدم الأسهم لاختيار موظف وEnter لفتح بطاقته."></canvas>
       </div>
-      <p class="hint">دوس على أي موظف عشان تعرف هو بيعمل إيه دلوقتي.</p>
+      <p class="hint">دوس على أي موظف عشان تعرف هو بيعمل إيه دلوقتي، أو اختاره بالأسهم ودوس Enter.</p>
     </section>
 
     <aside class="panel">
@@ -93,6 +85,6 @@
     <button id="dialogTask" class="primary" type="button">سلّمه مهمة</button>
   </dialog>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
