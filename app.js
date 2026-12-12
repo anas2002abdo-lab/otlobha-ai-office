@@ -181,3 +181,88 @@ setTimeout(wander, 900);
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
+
+// ===== المحادثة والاجتماعات =====
+const replies = {
+  gomaa: ["تمام يا أنس، أنا متابع الشغل كله، وهرجع لك بملخص آخر اليوم.", "حاضر، هوزعها على الفريق وأتابع التنفيذ بنفسي.", "تمام، دي أولوية عندي دلوقتي، وهبلغك أول ما تخلص."],
+  sara: ["حاضر يا أنس، هرد على العميل بأسلوب هادي وأطمنه على طلبه.", "تمام، هتابع الشكاوى ورسائل العملاء وأرجع لك باللي محتاج تدخلك.", "تمام، هجهز رد جاهز تقدر تعتمده."],
+  karim: ["تمام، هجهز فكرة بوست وإعلان، والعروض والكوبونات بأمرك انت بس.", "حاضر، هشتغل على أفكار تسويق تجيب عملاء جداد.", "تمام، هراجع أداء آخر بوستات وأقولك إيه اللي شغال."],
+  mahmoud: ["تمام يا أنس، هتابع الكباتن والطلبات المتأخرة أول بأول.", "حاضر، هتأكد إن كل طلب معاه كابتن وبيتحرك.", "تمام، لو فيه كابتن واقف هحركه على طول."],
+  mona: ["تمام، هراجع الحسابات وأجهز لك تقرير بسيط وواضح.", "حاضر، هتابع الفلوس الداخلة والخارجة وأبلغك بأي فرق.", "تمام، التسويات جاهزة للمراجعة، ومفيش صرف من غير موافقتك."],
+  omar: ["تمام يا أنس، هتابع المحلات والشركاء وأفتح كلام مع محلات جديدة.", "حاضر، هراجع حالة المحلات المفتوحة والمقفولة.", "تمام، أي اتفاق جديد هرجعه لك تعتمده الأول."],
+};
+function replyFor(person, text) {
+  const list = replies[person.id] || replies.gomaa;
+  if (/شكرا|تسلم|تمام|كويس|برافو/.test(text)) return "العفو يا أنس، ده شغلي. أي حاجة تانية؟";
+  if (/ازيك|عامل ايه|اخبارك/.test(text)) return `تمام الحمد لله يا أنس، أنا ${person.name} (${person.role}) و${person.status}. أقدر أساعدك في إيه؟`;
+  if (/عرض|كوبون|خصم/.test(text)) return "العروض والكوبونات بأمرك انت بس يا أنس، أجهز لك اقتراح وانت تقرر.";
+  return list[Math.floor(Math.random() * list.length)];
+}
+const chatWho = document.querySelector("#chatWho");
+const chatLog = document.querySelector("#chatLog");
+team.forEach((p) => { const o = document.createElement("option"); o.value = p.id; o.textContent = `${p.name} — ${p.role}`; chatWho.append(o); });
+function addMsg(log, who, text, mine) {
+  const div = document.createElement("div");
+  div.className = "msgline" + (mine ? " mine" : "");
+  div.innerHTML = `<b>${escapeHtml(who)}:</b> ${escapeHtml(text)}`;
+  log.append(div);
+  log.scrollTop = log.scrollHeight;
+}
+function sendChat() {
+  const input = document.querySelector("#chatText");
+  const text = input.value.trim();
+  if (!text) return;
+  const person = team.find((p) => p.id === chatWho.value) || team[0];
+  addMsg(chatLog, "أنت", text, true);
+  input.value = "";
+  move(person, person.home, "بيرد عليك");
+  setTimeout(() => addMsg(chatLog, person.name, replyFor(person, text)), 700);
+}
+document.querySelector("#chatSend").addEventListener("click", sendChat);
+document.querySelector("#chatText").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+
+const meetWho = document.querySelector("#meetWho");
+const meetLog = document.querySelector("#meetLog");
+team.forEach((p) => {
+  const label = document.createElement("label");
+  label.className = "chip";
+  label.innerHTML = `<input type="checkbox" value="${p.id}" checked /> ${p.name}`;
+  meetWho.append(label);
+});
+let meeting = null;
+function attendees() {
+  return [...meetWho.querySelectorAll("input:checked")].map((c) => team.find((p) => p.id === c.value)).filter(Boolean);
+}
+document.querySelector("#meetStart").addEventListener("click", () => {
+  const topic = document.querySelector("#meetTopic").value.trim() || "خطة النهاردة";
+  const people = attendees();
+  if (!people.length) { addMsg(meetLog, "جمعة", "اختار موظف واحد على الأقل للاجتماع يا أنس."); return; }
+  meeting = { topic, people };
+  meetLog.innerHTML = "";
+  addMsg(meetLog, "جمعة", `بدأ اجتماع «${topic}» بحضور ${people.map((p) => p.name).join(" و")}. كل واحد يقول تحديثه:`);
+  people.forEach((p, i) => {
+    move(p, [24, 82], "في اجتماع");
+    setTimeout(() => addMsg(meetLog, p.name, replyFor(p, topic)), 800 * (i + 1));
+  });
+});
+function sendMeet() {
+  const input = document.querySelector("#meetText");
+  const text = input.value.trim();
+  if (!text) return;
+  if (!meeting) { addMsg(meetLog, "جمعة", "اعمل اجتماع الأول يا أنس، وبعدين اكتب هنا."); return; }
+  addMsg(meetLog, "أنت", text, true);
+  input.value = "";
+  meeting.people.forEach((p, i) => setTimeout(() => addMsg(meetLog, p.name, replyFor(p, text)), 700 * (i + 1)));
+}
+document.querySelector("#meetSend").addEventListener("click", sendMeet);
+document.querySelector("#meetText").addEventListener("keydown", (e) => { if (e.key === "Enter") sendMeet(); });
+document.querySelector("#meetEnd").addEventListener("click", () => {
+  if (!meeting) { addMsg(meetLog, "جمعة", "مفيش اجتماع شغال دلوقتي يا أنس."); return; }
+  const names = meeting.people.map((p) => p.name).join(" و");
+  addMsg(meetLog, "جمعة", `ملخص اجتماع «${meeting.topic}»: حضر ${names}، وكل واحد قال تحديثه. هحول النقاط لمهمة متابعة تستنى موافقتك.`);
+  tasks.push({ id: Date.now(), text: `متابعة قرارات اجتماع: ${meeting.topic}`, owner: "جمعة", state: "مستنية موافقتك" });
+  saveTasks();
+  renderTasks();
+  meeting.people.forEach((p) => move(p, p.home, "رجع مكتبه"));
+  meeting = null;
+});

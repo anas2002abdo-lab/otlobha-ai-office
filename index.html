@@ -53,6 +53,31 @@
         <div id="team" class="team"></div>
       </section>
 
+
+      <section class="box">
+        <h2>اتكلم مع موظف</h2>
+        <label class="sr" for="chatWho">اختار الموظف</label>
+        <select id="chatWho"></select>
+        <div id="chatLog" class="chatlog"></div>
+        <div class="row">
+          <input id="chatText" type="text" placeholder="اكتب رسالتك..." />
+          <button id="chatSend" class="primary" type="button">ابعت</button>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>اجتماع الفريق</h2>
+        <input id="meetTopic" type="text" placeholder="موضوع الاجتماع، مثال: خطة النهاردة" />
+        <div id="meetWho" class="meetwho"></div>
+        <button id="meetStart" class="primary" type="button">اعمل اجتماع</button>
+        <div id="meetLog" class="chatlog"></div>
+        <div class="row">
+          <input id="meetText" type="text" placeholder="اكتب في الاجتماع..." />
+          <button id="meetSend" class="primary" type="button">ابعت</button>
+        </div>
+        <button id="meetEnd" class="ghost" type="button">اختم الاجتماع واعمل ملخص</button>
+      </section>
+
       <section class="box">
         <h2>المهام</h2>
         <div id="tasks" class="tasks"></div>

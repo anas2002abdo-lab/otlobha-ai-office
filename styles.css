@@ -39,3 +39,10 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:13px
 dialog{border:0;border-radius:22px;padding:24px;width:min(92vw,420px);box-shadow:0 24px 70px rgba(0,0,0,.25)}dialog::backdrop{background:rgba(29,41,57,.45)}.close{float:left}.sr{position:absolute;left:-9999px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.office{height:62vh;min-height:500px}.topbar{align-items:flex-start}.zone,.room{font-size:12px;padding:5px}.person{width:62px;margin-right:-31px}.bubble{display:none}}
 @media(prefers-reduced-motion:reduce){.person{transition:none}.avatar{animation:none}}
+.chatlog{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.msgline{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:8px 10px;font-size:14px}
+.msgline.mine{background:#fee2e2;border-color:#fecaca}
+.row{display:flex;gap:8px}.row input{flex:1}
+input[type=text],select{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;margin:6px 0}
+.meetwho{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:6px 10px;font-size:14px}
